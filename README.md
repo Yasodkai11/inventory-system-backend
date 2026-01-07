@@ -1,59 +1,225 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📦 Smart Inventory & Sales Management System - Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A RESTful API built with Laravel for managing inventory, products, sales, and user authentication.
 
-## About Laravel
+## 🚀 Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- ✅ User Authentication (Login/Register/Logout)
+- ✅ Role-based Access Control (Admin/Staff)
+- ✅ Product Management (CRUD)
+- ✅ Category Management (CRUD)
+- ✅ Sales Management with Auto Stock Reduction
+- ✅ Low Stock Alerts
+- ✅ Dashboard Statistics
+- ✅ Invoice Generation
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Framework:** Laravel 11.x
+- **Database:** MySQL
+- **Authentication:** Laravel Sanctum (Token-based)
+- **API:** RESTful API
 
-## Learning Laravel
+## 📋 Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP >= 8.2
+- Composer
+- MySQL
+- Node.js & npm (for frontend)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ⚙️ Installation
 
-## Laravel Sponsors
+### 1. Clone the repository
+```bash
+git clone https://github.com/YOUR_USERNAME/inventory-backend.git
+cd inventory-backend
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Install dependencies
+```bash
+composer install
+```
 
-### Premium Partners
+### 3. Configure environment
+```bash
+cp .env.example .env
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Edit `.env` and set your database credentials:
+```env
+DB_DATABASE=inventory_db
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
 
-## Contributing
+### 4. Generate application key
+```bash
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 5. Run migrations and seeders
+```bash
+php artisan migrate --seed
+```
 
-## Code of Conduct
+### 6. Start the development server
+```bash
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The API will be available at: `http://localhost:8000`
 
-## Security Vulnerabilities
+## 🔐 Demo Credentials
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Admin Account:**
+- Email: `admin@example.com`
+- Password: `password123`
 
-## License
+**Staff Account:**
+- Email: `staff@example.com`
+- Password: `password123`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📚 API Documentation
+
+### Authentication Endpoints
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| POST | `/api/login` | User login | ❌ |
+| POST | `/api/register` | User registration | ❌ |
+| POST | `/api/logout` | User logout | ✅ |
+| GET | `/api/user` | Get authenticated user | ✅ |
+
+### Product Endpoints
+
+| Method | Endpoint | Description | Auth Required | Admin Only |
+|--------|----------|-------------|---------------|------------|
+| GET | `/api/products` | List all products | ✅ | ❌ |
+| GET | `/api/products/{id}` | Get product details | ✅ | ❌ |
+| POST | `/api/products` | Create product | ✅ | ✅ |
+| PUT | `/api/products/{id}` | Update product | ✅ | ✅ |
+| DELETE | `/api/products/{id}` | Delete product | ✅ | ✅ |
+| GET | `/api/products/low-stock/alert` | Get low stock products | ✅ | ❌ |
+
+### Category Endpoints
+
+| Method | Endpoint | Description | Auth Required | Admin Only |
+|--------|----------|-------------|---------------|------------|
+| GET | `/api/categories` | List all categories | ✅ | ✅ |
+| GET | `/api/categories/{id}` | Get category details | ✅ | ✅ |
+| POST | `/api/categories` | Create category | ✅ | ✅ |
+| PUT | `/api/categories/{id}` | Update category | ✅ | ✅ |
+| DELETE | `/api/categories/{id}` | Delete category | ✅ | ✅ |
+
+### Sale Endpoints
+
+| Method | Endpoint | Description | Auth Required | Admin Only |
+|--------|----------|-------------|---------------|------------|
+| GET | `/api/sales` | List all sales | ✅ | ❌ |
+| GET | `/api/sales/{id}` | Get sale details | ✅ | ❌ |
+| POST | `/api/sales` | Create sale | ✅ | ❌ |
+| DELETE | `/api/sales/{id}` | Delete sale | ✅ | ✅ |
+
+### Dashboard Endpoints
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/api/dashboard` | Get dashboard statistics | ✅ |
+
+## 🔑 Authentication
+
+This API uses **Laravel Sanctum** for token-based authentication.
+
+### How to authenticate:
+
+1. **Login** to get a token:
+```bash
+POST /api/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+```
+
+2. **Use the token** in subsequent requests:
+```bash
+GET /api/products
+Authorization: Bearer YOUR_TOKEN_HERE
+```
+
+## 📁 Project Structure
+```
+inventory-backend/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       └── API/
+│   │           ├── AuthController.php
+│   │           ├── CategoryController.php
+│   │           ├── ProductController.php
+│   │           ├── SaleController.php
+│   │           └── DashboardController.php
+│   └── Models/
+│       ├── User.php
+│       ├── Category.php
+│       ├── Product.php
+│       ├── Sale.php
+│       └── SaleItem.php
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── routes/
+│   └── api.php
+└── .env.example
+```
+
+## 🧪 Testing with Postman
+
+Import the API endpoints into Postman:
+
+1. Login to get token
+2. Copy the token
+3. Use it in Authorization header: `Bearer YOUR_TOKEN`
+
+## 🗃️ Database Schema
+
+### Users Table
+- id, name, email, password, role, status
+
+### Categories Table
+- id, name, description
+
+### Products Table
+- id, name, description, price, quantity, low_stock_threshold, category_id, status
+
+### Sales Table
+- id, sale_date, total_amount, user_id
+
+### Sale Items Table
+- id, sale_id, product_id, quantity, unit_price, subtotal
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is open-source and available under the MIT License.
+
+## 👨‍💻 Author
+
+**Your Name**
+- GitHub: [@yourusername](https://github.com/yourusername)
+- Email: your.email@example.com
+
+## 🙏 Acknowledgments
+
+- Laravel Framework
+- Laravel Sanctum
+- MySQL Database
